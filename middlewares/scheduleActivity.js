@@ -1,8 +1,8 @@
-import axios from "axios";
+import { api } from "../utils/api.js";
 
 export async function scheduleActivity(body, token) {
 	try {
-		const res = await axios.post(`${process.env.URL_BASE}/reservation`, body, {
+		const res = await api.post(`${process.env.URL_BASE}/reservation`, body, {
 			headers: {
 				"Content-Type": "application/json",
 				Authorization: `Bearer ${token}`,

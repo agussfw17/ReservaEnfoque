@@ -8,9 +8,16 @@ import { getUser } from "./utils/exportUsers.js";
 import dotenv from "dotenv";
 dotenv.config();
 
-const user = await getUser("LUZ");
+const user = await getUser("LUCAS");
 
-const { id, token } = await login(user);
+let session;
+try {
+  session = await login(user);
+} catch (err) {
+  console.error(err.message);
+  process.exit(1);
+}
+const { id, token } = session;
 
 const activityCatId = await activityCategory(token);
 
